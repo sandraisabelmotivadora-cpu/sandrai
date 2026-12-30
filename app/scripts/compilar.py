@@ -53,5 +53,8 @@ if texto: print('palabras por día:', sum(len(v.split()) for d in texto.values()
 if faltan and '--parcial' not in sys.argv: errores.append(f'faltan días: {faltan[:5]}…')
 print(*errores, sep='\n')
 os.makedirs('src/datos', exist_ok=True)
+for d in dias:
+    for k in ('titulo', 'reflexion', 'mensaje', 'ensenanza', 'pregunta', 'ejercicio', 'oracion', 'afirmacion', 'reto'):
+        if k in d: d[k] = re.sub(r'"([^"]*)"', r'“\1”', d[k])
 json.dump(dict(ciclos=ciclos, semanas=semanas, dias=dias), open('src/datos/dias.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 sys.exit(1 if errores else 0)
