@@ -12,7 +12,7 @@
     "sitio": "tsc --noEmit && vite build --mode sitio",
     "enlace": "tsc --noEmit && vite build --mode enlace",
     "movil": "tsc --noEmit && vite build --mode movil && cap sync",
-    "recorrido": "npm run enlace && node pruebas/recorrido.cjs"
+    "recorrido": "vite build --mode prueba && node pruebas/recorrido.cjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.1",

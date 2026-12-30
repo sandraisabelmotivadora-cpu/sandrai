@@ -5,6 +5,7 @@ import { fechaLegible } from '../lib/fechas'
 import { PILARES, type Pilar } from '../lib/tipos'
 import { exportar, importar } from '../lib/copia'
 import { calendario, enlaceGoogle, programar } from '../lib/recordatorios'
+import { hayInscripcion } from '../lib/inscripcion'
 import { esNativa } from '../lib/almacen'
 import { Icono, IconoPilar } from '../componentes/Dibujos'
 import { Arriba, Borrar } from '../componentes/Piezas'
@@ -29,6 +30,7 @@ export function Espacio() {
     ['favoritos', 'Mis favoritos', e.favoritos.length ? `${e.favoritos.length} ${e.favoritos.length === 1 ? 'guardado' : 'guardados'}` : 'Versículos, reflexiones y enseñanzas'],
     ['oraciones', 'Mis oraciones', e.oraciones.length ? `${e.oraciones.length} ${e.oraciones.length === 1 ? 'escrita' : 'escritas'}` : 'Peticiones y agradecimientos'],
     ['lectura', 'Mi lectura bíblica', 'El pasaje de hoy y los demás, por libro'],
+    ['creadora', 'Conoce a Sandra Isabel', 'Quién te acompaña este año'],
     ['ajustes', 'Ajustes', 'Recordatorio, letra y copia de seguridad'],
     ['creditos', 'Sobre esta app', 'La Biblia que usamos, las fotos y los créditos'],
   ]
@@ -170,11 +172,11 @@ export function Creditos() {
     <div className="dia">
       <Arriba titulo="Sobre esta app" a="espacio" />
       <p className="lectura-larga">365 días con Dios es un encuentro diario para tu espíritu, tu mente, tu belleza y tu abundancia, en ese orden.</p>
-      <p>Soy Sandra Isabel, tu coach de mentalidad, abundancia y reconexión interna.</p>
+      <p>Soy Sandra Isabel, tu coach de mentalidad, abundancia y reconexión interna. <a href="#creadora">Conóceme un poco más</a>.</p>
       <h2>La Biblia</h2><p>Los textos son de la Reina-Valera 1909, de dominio público. Les pusimos la ortografía al día. Las palabras son las de esa versión.</p>
       <h2>Las reflexiones</h2><p>Los mensajes, las oraciones y los ejercicios son reflexiones humanas inspiradas en cada pasaje. La palabra de Dios es la que está en la Biblia.</p>
       <h2>Tu salud</h2><p>Esta app te acompaña y no reemplaza a un médico ni a un psicólogo. Si tu vida o la de alguien corre peligro, llama ahora a la línea de emergencias de tu país.</p>
-      <h2>Tu privacidad</h2><p>Lo que escribes se guarda en tu dispositivo. La app no lo envía a ninguna parte.</p>
+      <h2>Tu privacidad</h2><p>Tu diario, tus respuestas y tus oraciones se guardan en tu dispositivo. La app no los envía a ninguna parte.</p>{hayInscripcion && <p>Si te inscribes, tu nombre y tu correo le llegan a Sandra Isabel por un formulario de Google, para que pueda escribirte.</p>}
       <h2>Las fotos</h2><p>Suavizamos los colores de todas. Las que dicen CC BY-SA se comparten con la <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noreferrer">licencia Creative Commons Atribución-CompartirIgual</a>.</p>
       <ul className="creditos">{FOTOS.map(([t, a, l]) => <li key={t}>{t}, de {a} ({l})</li>)}</ul>
       <h2>Las letras</h2><p>Alegreya y Alegreya Sans, de Juan Pablo del Peral, con licencia abierta SIL.</p>

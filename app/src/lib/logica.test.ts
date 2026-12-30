@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { correoValido } from './inscripcion'
 import datos from '../datos/dias.json'
 import type { Contenido } from './tipos'
 import * as E from './estado'
@@ -20,6 +21,26 @@ describe('contenido', () => {
     expect(contenido.semanas.slice(0, 4).map(s => s.pilar)).toEqual(['espiritualidad', 'mentalidad', 'belleza', 'abundancia'])
     expect(new Set(contenido.dias.map(d => d.cita)).size).toBe(365)
     expect(contenido.dias.filter(d => JSON.stringify([d.reflexion, d.mensaje, d.ensenanza, d.oracion]).includes('\\"'))).toEqual([])
+  })
+})
+
+describe('inscripción', () => {
+  const con = (n: number, x = {}) => ({ ...E.estadoInicial(), completados: Object.fromEntries(Array.from({ length: n }, (_, i) => [i + 1, '2026-01-01'])), ...x })
+  it('se recuerda desde el día 7, una sola vez, y nunca a quien ya se inscribió', () => {
+    expect(E.tocaInvitar(con(6))).toBe(false)
+    expect(E.tocaInvitar(con(7))).toBe(true)
+    expect(E.tocaInvitar(con(30))).toBe(true)
+    expect(E.tocaInvitar(con(30, { inscripcion: 'recordada' }))).toBe(false)
+    expect(E.tocaInvitar(con(30, { inscripcion: 'inscrita' }))).toBe(false)
+  })
+  it('los datos guardados antes de esta versión siguen abriendo', () => {
+    const { inscripcion, ...viejo } = con(3)
+    expect(E.sanear(viejo)).toEqual(con(3))
+    expect(E.sanear({ ...viejo, inscripcion: 'x' })?.inscripcion).toBe('pendiente')
+  })
+  it('revisa el correo', () => {
+    expect(correoValido(' ana@correo.co ')).toBe(true)
+    for (const x of ['', 'ana', 'ana@', 'ana@correo', 'a na@correo.co']) expect(correoValido(x)).toBe(false)
   })
 })
 

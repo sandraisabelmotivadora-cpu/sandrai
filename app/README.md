@@ -12,6 +12,8 @@ Aplicación para un encuentro diario con Dios durante un año, en teléfono y ta
 | Pantallas y diseño | `src/pantallas`, `src/componentes`, `src/estilos.css` |
 | Reglas de avance, diario y copias | `src/lib` (con sus pruebas) |
 | Audio, narración y video por día | `src/datos/media.json` |
+| Tu presentación | `src/pantallas/Creadora.tsx` |
+| Formulario donde llegan los correos | `.env` |
 | Módulos futuros (música, comunidad, videos, cursos) | `src/modulos.ts` |
 
 En cada día, las letras son: R reflexión, M mensaje, E enseñanza, P pregunta, X ejercicio, O oración, A afirmación, D reto.
@@ -49,7 +51,7 @@ Los proyectos de Android y iPhone están generados y todavía no se han compilad
 
 ## Los datos de la persona
 
-El avance, el diario y las oraciones se guardan en el dispositivo. No hay cuentas ni servidor. En Ajustes hay una copia de seguridad para llevarlos a otro equipo.
+El avance, el diario y las oraciones se guardan en el dispositivo. No hay cuentas ni servidor. Si alguien se inscribe, su nombre y su correo van al formulario de Google que esté en `.env`; vacío, la app no pide correo. En Ajustes hay una copia de seguridad para llevarlos a otro equipo.
 
 ## Licencias
 

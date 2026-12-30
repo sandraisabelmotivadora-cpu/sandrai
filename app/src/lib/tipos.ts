@@ -41,6 +41,8 @@ export interface Estado {
   nombre: string
   recordatorio: { activo: boolean; hora: string }
   letraGrande: boolean
+  /** `recordada`: ya se le ofreció la segunda y última vez */
+  inscripcion: 'pendiente' | 'recordada' | 'inscrita'
   /** número de día → fecha local (AAAA-MM-DD) en que se completó */
   completados: Record<string, string>
   /** momento en que quedó un encuentro sin terminar */

@@ -19,6 +19,7 @@ import { Inicio } from './pantallas/Inicio'
 import { Encuentro } from './pantallas/Encuentro'
 import { DiaCompleto, Dimensiones, Lectura, PantallaPilar, Recorrido } from './pantallas/Lecturas'
 import { Diario, Favoritos, Oraciones } from './pantallas/Escritos'
+import { Creadora } from './pantallas/Creadora'
 import { Ajustes, Creditos, Espacio, Progreso } from './pantallas/Espacio'
 
 const NAV: [string, string, string[]][] = [
@@ -26,7 +27,7 @@ const NAV: [string, string, string[]][] = [
   ['recorrido', 'Recorrido', ['recorrido', 'dia']],
   ['dimensiones', 'Dimensiones', ['dimensiones', 'pilar']],
   ['diario', 'Diario', ['diario', 'oraciones']],
-  ['espacio', 'Mi espacio', ['espacio', 'favoritos', 'progreso', 'ajustes', 'creditos']],
+  ['espacio', 'Mi espacio', ['espacio', 'favoritos', 'progreso', 'ajustes', 'creditos', 'creadora']],
 ]
 
 function App({ inicial, c }: { inicial: Estado; c: Contenido }) {
@@ -88,6 +89,7 @@ function App({ inicial, c }: { inicial: Estado; c: Contenido }) {
         case 'favoritos': return <Favoritos />
         case 'progreso': return <Progreso />
         case 'ajustes': return <Ajustes />
+        case 'creadora': return <Creadora />
         case 'creditos': return <Creditos />
         default: return <Inicio />
       }

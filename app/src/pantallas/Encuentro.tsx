@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { foto, ir, useApp } from '../contexto'
-import { completar, cuantos, guardarPaso, responder, situacion } from '../lib/estado'
+import { completar, cuantos, guardarPaso, responder, situacion, tocaInvitar } from '../lib/estado'
 import type { TipoFavorito } from '../lib/tipos'
 import { Icono } from '../componentes/Dibujos'
 import { Corazon, Foto, nombrePilar, Pasaje, SelloPilar } from '../componentes/Piezas'
 import { Ventana } from '../componentes/Ventana'
+import { hayInscripcion } from '../lib/inscripcion'
+import { Inscripcion } from '../componentes/Inscripcion'
 import { MediaDelDia } from '../componentes/Media'
 
 const PASOS = ['Palabra', 'Reflexión', 'Mensaje para tu vida', 'Enseñanza', 'Pregunta', 'Ejercicio', 'Oración', 'Afirmación', 'Reto del día']
@@ -14,6 +16,7 @@ export function Encuentro({ n }: { n: number }) {
   const d = dia(n)
   const [paso, setPaso] = useState(() => (e.paso?.dia === n ? Math.min(e.paso.paso, PASOS.length - 1) : 0))
   const [fin, setFin] = useState(false)
+  const [invitar, setInvitar] = useState<'no' | 'si' | 'gracias'>('no')
   const titulo = useRef<HTMLHeadingElement>(null)
   const primera = useRef(true)
   const s = situacion(e, n, hoy)
@@ -29,7 +32,10 @@ export function Encuentro({ n }: { n: number }) {
     if (s === 'disponible') cambiar(x => guardarPaso(x, n, a))
   }
   function terminar() {
-    cambiar(x => completar(x, n, hoy))
+    const hecho = completar(e, n, hoy)
+    const toca = hayInscripcion && tocaInvitar(hecho)
+    if (toca) setInvitar('si')
+    cambiar(x => ({ ...completar(x, n, hoy), ...(toca && { inscripcion: 'recordada' as const }) }))
     setFin(true)
   }
 
@@ -41,6 +47,8 @@ export function Encuentro({ n }: { n: number }) {
       <blockquote>{d.afirmacion}</blockquote>
       <a className="principal" href="#inicio">Volver a inicio</a>
       <a className="texto" href="#diario">Escribir en mi diario</a>
+      {invitar === 'si' && <section className="invitacion"><h2>¿Te escribo de vez en cuando?</h2><Inscripcion alTerminar={() => setInvitar('gracias')} /></section>}
+      {invitar === 'gracias' && <p className="aviso" role="status">Ya estás inscrita. Gracias por dejarme llegar a tu correo.</p>}
     </main>
   )
 

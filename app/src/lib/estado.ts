@@ -6,7 +6,7 @@ export const DIAS_POR_PILAR = 91
 
 export function estadoInicial(): Estado {
   return {
-    version: 1, bienvenida: false, nombre: '', recordatorio: { activo: false, hora: '06:30' }, letraGrande: false,
+    version: 1, bienvenida: false, nombre: '', recordatorio: { activo: false, hora: '06:30' }, letraGrande: false, inscripcion: 'pendiente',
     completados: {}, paso: null, respuestas: {}, diario: [], oraciones: [], favoritos: [], mesa: [],
   }
 }
@@ -32,6 +32,7 @@ export function sanear(x: unknown): Estado | null {
   e.bienvenida = x.bienvenida === true
   if (esTexto(x.nombre)) e.nombre = x.nombre.slice(0, 60)
   e.letraGrande = x.letraGrande === true
+  if (uno(x.inscripcion, ['pendiente', 'recordada', 'inscrita'] as const)) e.inscripcion = x.inscripcion
   if (esObj(x.recordatorio)) {
     e.recordatorio.activo = x.recordatorio.activo === true
     if (esTexto(x.recordatorio.hora) && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.recordatorio.hora)) e.recordatorio.hora = x.recordatorio.hora
@@ -88,6 +89,9 @@ export function guardarPaso(e: Estado, dia: number, paso: number): Estado {
   if (completado(e, dia)) return e
   return { ...e, paso: { dia, paso } }
 }
+
+/** El correo se ofrece una vez más, desde el día 7 vivido. Después no se insiste. */
+export const tocaInvitar = (e: Estado) => e.inscripcion === 'pendiente' && cuantos(e) >= 7
 
 // ─── Constancia ───
 
