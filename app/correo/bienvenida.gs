@@ -63,6 +63,7 @@ function doPost(e) {
     if (yaEstan.indexOf(correo) > 0 || yaEstan.indexOf("'" + correo) > 0) return responder_('ya estaba');
     hoja.appendRow([new Date(), nombre, /^[=+\-@]/.test(correo) ? "'" + correo : correo, 'pendiente']);
     enviar_(hoja, hoja.getLastRow(), nombre, correo);
+    avisar_(nombre, correo, hoja.getLastRow() - 1);
     return responder_('listo');
   } finally { candado.releaseLock(); }
 }
@@ -75,6 +76,17 @@ function enviar_(hoja, fila, nombre, correo) {
     MailApp.sendEmail({ to: correo, subject: ASUNTO, body: texto_(nombre), htmlBody: html_(nombre), name: 'Sandra Isabel' });
     hoja.getRange(fila, 4).setValue('enviada');
   } catch (err) { hoja.getRange(fila, 4).setValue('falló: ' + err.message); }
+}
+
+/** Te avisa a ti de cada inscripción. Gmail permite unos 100 correos al día: los últimos 20 se guardan para las bienvenidas. */
+function avisar_(nombre, correo, total) {
+  if (MailApp.getRemainingDailyQuota() <= 20) return;
+  try {
+    MailApp.sendEmail({
+      to: Session.getEffectiveUser().getEmail(), subject: 'Nueva inscripción: ' + (nombre || 'sin nombre'), name: '365 días con Dios',
+      body: 'Se inscribió ' + (nombre || 'una persona que no dejó su nombre') + '.\nCorreo: ' + correo + '\n\nInscripciones en tu lista: ' + total + '.\nTu lista: ' + hoja_().getParent().getUrl()
+    });
+  } catch (err) { /* la inscripción ya quedó en la hoja */ }
 }
 
 /** Corre sola cada mañana y envía lo que no salió por el límite diario de Gmail. */
@@ -104,4 +116,5 @@ function preparar() {
   var puesta = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'enviarPendientes'; });
   if (!puesta) ScriptApp.newTrigger('enviarPendientes').timeBased().everyDays(1).atHour(8).create();
   MailApp.sendEmail({ to: Session.getEffectiveUser().getEmail(), subject: 'Muestra: ' + ASUNTO, body: texto_('Sandra'), htmlBody: html_('Sandra'), name: 'Sandra Isabel' });
+  avisar_('Prueba', 'prueba@example.com', hoja_().getLastRow() - 1);
 }
