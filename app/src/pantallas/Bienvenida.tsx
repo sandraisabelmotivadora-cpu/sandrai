@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useApp } from '../contexto'
+import { ir, useApp } from '../contexto'
 import { esNativa } from '../lib/almacen'
 import { programar } from '../lib/recordatorios'
 import { Ventana } from '../componentes/Ventana'
@@ -15,7 +15,8 @@ export function Bienvenida() {
   const { cambiar } = useApp()
   // 0 entrada, 1 nombre, 2 correo (si hay formulario), 3 hora
   const [paso, setPaso] = useState(0)
-  const [vista, setVista] = useState<'' | 'conocer' | 'instalar'>('')
+  // El enlace …/365diascondios/#instalar abre de una vez los pasos para ponerla en el teléfono.
+  const [vista, setVista] = useState<'' | 'conocer' | 'instalar'>(() => (location.hash === '#instalar' && sePuedeInstalar() ? 'instalar' : ''))
   const [nombre, setNombre] = useState('')
   const [hora, setHora] = useState('06:30')
   const titulo = useRef<HTMLHeadingElement>(null)
@@ -33,7 +34,7 @@ export function Bienvenida() {
     <main className="bienvenida conocer">
       <h1 ref={titulo} tabIndex={-1}>{vista === 'conocer' ? 'Conoce a Sandra Isabel' : 'Ponla en tu teléfono'}</h1>
       {vista === 'conocer' ? <Presentacion /> : <ComoInstalar />}
-      <button className="secundario" onClick={() => setVista('')}>Volver</button>
+      <button className="secundario" onClick={() => { ir('inicio'); setVista('') }}>Volver</button>
     </main>
   )
   return (
