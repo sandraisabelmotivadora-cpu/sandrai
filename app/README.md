@@ -27,6 +27,14 @@ npm run recorrido   # prueba completa en un navegador (necesita Playwright)
 npm run build       # sitio web instalable y sin conexión, en dist/
 ```
 
+## Publicarla en elsercompleto.com/365diascondios
+
+Está en el proyecto `sandraisabel` de Netlify, dentro del mismo sitio que la página principal. Cada publicación reemplaza el sitio completo. Por eso:
+
+1. Parte de la copia completa más reciente del sitio (`elsercompleto-sitio-AAAA-MM-DD.zip`), con su archivo `_redirects`.
+2. `npm run sitio` crea `dist-sitio/`. Su contenido va en la carpeta `365diascondios/` de esa copia.
+3. Publica la copia entera y guarda un zip nuevo con la fecha.
+
 ## Publicarla en las tiendas
 
 Hace falta Node 24 o superior.
