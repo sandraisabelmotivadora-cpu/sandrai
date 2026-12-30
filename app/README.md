@@ -14,6 +14,7 @@ Aplicación para un encuentro diario con Dios durante un año, en teléfono y ta
 | Audio, narración y video por día | `src/datos/media.json` |
 | Tu presentación | `src/pantallas/Creadora.tsx` |
 | A dónde llegan los correos | `.env.sitio` y `.env.movil` |
+| Correo de bienvenida (Google Apps Script) | `correo/bienvenida.gs`, con su prueba `node correo/prueba.cjs` |
 | Módulos futuros (música, comunidad, videos, cursos) | `src/modulos.ts` |
 
 En cada día, las letras son: R reflexión, M mensaje, E enseñanza, P pregunta, X ejercicio, O oración, A afirmación, D reto.
