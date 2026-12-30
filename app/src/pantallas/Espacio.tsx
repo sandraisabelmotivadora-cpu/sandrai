@@ -178,7 +178,7 @@ export function Creditos() {
       <h2>La Biblia</h2><p>Los textos son de la Reina-Valera 1909, de dominio público. Les pusimos la ortografía al día. Las palabras son las de esa versión.</p>
       <h2>Las reflexiones</h2><p>Los mensajes, las oraciones y los ejercicios son reflexiones humanas inspiradas en cada pasaje. La palabra de Dios es la que está en la Biblia.</p>
       <h2>Tu salud</h2><p>Esta app te acompaña y no reemplaza a un médico ni a un psicólogo. Si tu vida o la de alguien corre peligro, llama ahora a la línea de emergencias de tu país.</p>
-      <h2>Tu privacidad</h2><p>Tu diario, tus respuestas y tus oraciones se guardan en tu dispositivo. La app no los envía a ninguna parte.</p>{hayInscripcion && <p>Si te inscribes, tu nombre y tu correo le llegan a Sandra Isabel por un formulario de Google, para que pueda escribirte.</p>}
+      <h2>Tu privacidad</h2><p>Tu diario, tus respuestas y tus oraciones se guardan en tu dispositivo. La app no los envía a ninguna parte.</p>{hayInscripcion && <p>Si te inscribes, tu nombre y tu correo le llegan a Sandra Isabel para que pueda escribirte. Quedan guardados en Netlify, el servicio donde está esta página.</p>}
       <h2>Las fotos</h2><p>Suavizamos los colores de todas. Las que dicen CC BY-SA se comparten con la <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noreferrer">licencia Creative Commons Atribución-CompartirIgual</a>.</p>
       <ul className="creditos">{FOTOS.map(([t, a, l]) => <li key={t}>{t}, de {a} ({l})</li>)}</ul>
       <h2>Las letras</h2><p>Alegreya y Alegreya Sans, de Juan Pablo del Peral, con licencia abierta SIL.</p>

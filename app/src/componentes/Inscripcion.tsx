@@ -16,7 +16,7 @@ export function Inscripcion({ nombre, alTerminar, alSaltar }: { nombre?: string;
     setError(''); setEnviando(true)
     const salio = await inscribir(nombre ?? e.nombre, correo)
     setEnviando(false)
-    if (!salio) return setError('No hay conexión en este momento. Intenta otra vez, o sigue y lo haces después.')
+    if (!salio) return setError('No pude recibir tu correo. Revisa tu conexión e intenta otra vez, o sigue y lo haces después.')
     cambiar(x => ({ ...x, inscripcion: 'inscrita' }))
     alTerminar?.()
   }

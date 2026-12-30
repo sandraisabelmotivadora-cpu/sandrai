@@ -17,8 +17,8 @@ const srv = http.createServer((q, r) => { const f = path.join(raiz, q.url.split(
   await p.getByRole('button', { name: 'Conoce a Sandra Isabel' }).click(); await p.getByText('Soy colombiana').waitFor(); await foto(p, '01-conocer', true); await p.getByRole('button', { name: 'Volver' }).click(); await p.getByRole('button', { name: 'Entrar' }).click(); await p.getByLabel('Tu nombre').fill('Ana'); await p.getByRole('button', { name: 'Seguir' }).click()
   await foto(p, '02-correo')
   await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByText('Revisa tu correo').waitFor(); await p.getByLabel('Tu correo').fill('ana@correo.co'); await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByText('Marca la casilla').waitFor()
-  await p.getByRole('checkbox').check(); p.sinRed = true; await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByText('No hay conexión').waitFor(); p.sinRed = false; errores.length = 0
-  await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByLabel('La hora de tu encuentro').waitFor(); assert.deepEqual(p.enviados, ['entry.1=Ana&entry.2=ana%40correo.co'])
+  await p.getByRole('checkbox').check(); p.sinRed = true; await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByText('No pude recibir tu correo').waitFor(); p.sinRed = false; errores.length = 0
+  await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByLabel('La hora de tu encuentro').waitFor(); assert.deepEqual(p.enviados, ['form-name=inscripcion&entry.1=Ana&entry.2=ana%40correo.co'])
   await p.getByLabel('La hora de tu encuentro').fill('06:15'); await foto(p, '02-hora'); await p.getByRole('button', { name: 'Empezar mi primer día' }).click()
   // Inicio y encuentro
   await p.getByText('Buenas noches, Ana').waitFor(); await foto(p, '03-inicio', true)

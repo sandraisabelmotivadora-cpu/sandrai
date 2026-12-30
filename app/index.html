@@ -14,5 +14,7 @@
 <body>
 <div id="raiz"><p style="font:18px Georgia,serif;text-align:center;margin-top:40vh;color:#5A675D">Abriendo la ventana…</p></div>
 <script type="module" src="/src/main.tsx"></script>
+<!-- Netlify lee este formulario al publicar. La app envía a él desde src/lib/inscripcion.ts. -->
+<form name="inscripcion" data-netlify="true" netlify-honeypot="trampa" hidden><input name="nombre"><input type="email" name="correo"><input name="trampa"></form>
 </body>
 </html>
