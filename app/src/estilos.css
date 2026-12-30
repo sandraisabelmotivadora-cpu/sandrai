@@ -244,11 +244,4 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .invitacion { width: 100%; max-width: 480px; margin: 34px auto 0; padding: 24px 22px; border-radius: 6px; background: linear-gradient(160deg, #E6EFF2, #F4EDE0); text-align: left; } .invitacion h2 { margin: 0 0 8px; }
 .bienvenida.conocer { gap: 22px; } .conocer .carta { max-width: 440px; text-align: left; } .conocer .principal { max-width: 400px; }
 
-/* ─ ponerla en el teléfono ─ */
-.instalar { display: grid; grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; justify-items: center; gap: 20px; width: 100%; max-width: 440px; margin: 0 auto; }
-.icono-app { width: 92px; height: 92px; border-radius: 21px; box-shadow: 0 0 0 1px var(--arena), 0 8px 22px rgb(120 100 60 / .14); }
-.instrucciones { list-style: none; counter-reset: paso; display: grid; width: 100%; margin: 0; padding: 0; text-align: left; }
-.instrucciones li { counter-increment: paso; display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--arena); font-size: 1.1rem; line-height: 1.5; }
-.instrucciones li::before { content: counter(paso); font: 500 1.5rem/1.1 var(--serif); color: var(--bosque); min-width: 18px; }
-.instrucciones .icono { width: 22px; height: 22px; vertical-align: -5px; color: var(--bosque); } .instalar .aviso { text-align: left; }
 .bienvenida .secundario { width: 100%; max-width: 400px; }

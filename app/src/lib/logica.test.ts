@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { correoValido } from './inscripcion'
-import { formaSegun } from './instalar'
 import datos from '../datos/dias.json'
 import type { Contenido } from './tipos'
 import * as E from './estado'
@@ -42,21 +41,6 @@ describe('inscripción', () => {
   it('revisa el correo', () => {
     expect(correoValido(' ana@correo.co ')).toBe(true)
     for (const x of ['', 'ana', 'ana@', 'ana@correo', 'a na@correo.co']) expect(correoValido(x)).toBe(false)
-  })
-})
-
-describe('ponerla en el teléfono', () => {
-  const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'
-  const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36'
-  const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15'
-  it('da las instrucciones de cada aparato', () => {
-    expect(formaSegun(IPHONE, 5, false)).toBe('iphone')
-    expect(formaSegun(MAC, 5, false)).toBe('iphone') // iPad
-    expect(formaSegun(MAC, 0, false)).toBe('computador')
-    expect(formaSegun(ANDROID, 5, false)).toBe('android')
-    expect(formaSegun(ANDROID, 5, true)).toBe('boton')
-    expect(formaSegun(IPHONE + ' Instagram 390.0', 5, false)).toBe('otro-navegador')
-    expect(formaSegun(ANDROID.replace('; K)', '; K; wv)') + ' [FB_IAB/FB4A]', 5, false)).toBe('otro-navegador')
   })
 })
 

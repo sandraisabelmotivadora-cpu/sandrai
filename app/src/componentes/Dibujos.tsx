@@ -24,9 +24,6 @@ const VARIOS: Record<string, ReactNode> = {
   volver: <path d="m14.500 5-7 7 7 7" />,
   cerrar: <path d="m6 6 12 12M18 6 6 18" />,
   visto: <path d="m5 12.500 4.500 4.500L19 7.500" />,
-  compartir: <path d="M12 15V3.500m-3.500 3L12 3l3.500 3.500M8 10H6v11h12V10h-2" />,
-  puntos: <path strokeWidth="2.600" d="M5.500 12h.01M12 12h.01M18.500 12h.01" />,
-  'puntos-pie': <path strokeWidth="2.600" d="M12 5.500v.01M12 12v.01M12 18.500v.01" />,
   seguir: <path d="m9.500 5 7 7-7 7" />,
 }
 export const Icono = ({ de, lleno }: { de: string; lleno?: boolean }) => <Trazo className={lleno ? 'lleno' : ''}>{VARIOS[de]}</Trazo>
