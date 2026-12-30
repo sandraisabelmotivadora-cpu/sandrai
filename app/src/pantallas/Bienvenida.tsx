@@ -6,6 +6,8 @@ import { Ventana } from '../componentes/Ventana'
 import { IconoPilar } from '../componentes/Dibujos'
 import { hayInscripcion } from '../lib/inscripcion'
 import { Inscripcion } from '../componentes/Inscripcion'
+import { sePuedeInstalar } from '../lib/instalar'
+import { ComoInstalar } from './Instalar'
 import { Presentacion } from './Creadora'
 import { PILARES } from '../lib/tipos'
 
@@ -13,7 +15,7 @@ export function Bienvenida() {
   const { cambiar } = useApp()
   // 0 entrada, 1 nombre, 2 correo (si hay formulario), 3 hora
   const [paso, setPaso] = useState(0)
-  const [conocer, setConocer] = useState(false)
+  const [vista, setVista] = useState<'' | 'conocer' | 'instalar'>('')
   const [nombre, setNombre] = useState('')
   const [hora, setHora] = useState('06:30')
   const titulo = useRef<HTMLHeadingElement>(null)
@@ -22,16 +24,16 @@ export function Bienvenida() {
     if (primera.current) { primera.current = false; return }
     scrollTo(0, 0)
     titulo.current?.focus({ preventScroll: true })
-  }, [paso, conocer])
+  }, [paso, vista])
   async function entrar(avisar: boolean) {
     const r = avisar ? await programar(true, hora) : 'apagado'
     cambiar(x => ({ ...x, bienvenida: true, nombre: nombre.trim(), recordatorio: { activo: r === 'activo', hora } }))
   }
-  if (conocer) return (
+  if (vista) return (
     <main className="bienvenida conocer">
-      <h1 ref={titulo} tabIndex={-1}>Conoce a Sandra Isabel</h1>
-      <Presentacion />
-      <button className="principal" onClick={() => setConocer(false)}>Volver</button>
+      <h1 ref={titulo} tabIndex={-1}>{vista === 'conocer' ? 'Conoce a Sandra Isabel' : 'Ponla en tu teléfono'}</h1>
+      {vista === 'conocer' ? <Presentacion /> : <ComoInstalar />}
+      <button className="secundario" onClick={() => setVista('')}>Volver</button>
     </main>
   )
   return (
@@ -42,7 +44,8 @@ export function Bienvenida() {
         <p>Qué bueno que llegaste. Aquí hay una ventana, una lectura y un rato para ti, cada día, durante un año.</p>
         <ul className="leyenda">{PILARES.map(p => <li key={p.id}><IconoPilar pilar={p.id} />{p.nombre}</li>)}</ul>
         <button className="principal" onClick={() => setPaso(1)}>Entrar</button>
-        <button className="texto" onClick={() => setConocer(true)}>Conoce a Sandra Isabel</button>
+        {sePuedeInstalar() && <button className="secundario" onClick={() => setVista('instalar')}>Ponla en tu teléfono</button>}
+        <button className="texto" onClick={() => setVista('conocer')}>Conoce a Sandra Isabel</button>
       </section>}
       {paso === 1 && <form onSubmit={ev => { ev.preventDefault(); setPaso(hayInscripcion ? 2 : 3) }}>
         <h1 ref={titulo} tabIndex={-1}>¿Cómo te llamas?</h1>

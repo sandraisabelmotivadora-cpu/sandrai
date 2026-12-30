@@ -50,6 +50,15 @@ const srv = http.createServer((q, r) => { const f = path.join(raiz, q.url.split(
   await x.close()
   // Datos dañados: abre igual
   const [x3, r] = await nuevo(); await r.addInitScript(() => localStorage.setItem('dias-con-dios', '{roto')); await r.goto(url); await r.getByRole('button', { name: 'Entrar' }).waitFor(); await x3.close()
+  // Ponerla en el teléfono: iPhone, Android con botón, Instagram, y ya instalada
+  const UA = { iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 Version/18.5 Mobile/15E148 Safari/604.1', android: 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36' }
+  const [x5, ip] = await nuevo({ userAgent: UA.iphone }); await ip.goto(url); await foto(ip, '12-bienvenida'); await ip.getByRole('button', { name: 'Ponla en tu teléfono' }).click(); await ip.getByText('Agregar a inicio').waitFor(); assert.equal(await ip.getByText('memoria en blanco').count(), 0); await foto(ip, '12-iphone')
+  await ip.evaluate(() => localStorage.setItem('dias-con-dios', JSON.stringify({ version: 1, bienvenida: true, completados: { 1: '2026-06-01' } }))); await ip.goto(url + '#instalar'); await ip.reload(); await ip.getByText('memoria en blanco').waitFor(); await foto(ip, '12-iphone-datos', true); await x5.close()
+  const [x6, an] = await nuevo({ userAgent: UA.android }); await an.goto(url); await an.getByRole('button', { name: 'Ponla en tu teléfono' }).click(); await an.getByText('Instalar app').waitFor(); await foto(an, '12-android')
+  await an.evaluate(() => { const ev = new Event('beforeinstallprompt', { cancelable: true }); ev.prompt = async () => { window.pidio = true }; ev.userChoice = Promise.resolve({ outcome: 'accepted' }); dispatchEvent(ev) })
+  await an.getByRole('button', { name: 'Instalar la app' }).click(); assert.equal(await an.evaluate(() => window.pidio), true); await an.evaluate(() => dispatchEvent(new Event('appinstalled'))); await an.getByText('Busca la ventana').waitFor(); await x6.close()
+  const [x7, ig] = await nuevo({ userAgent: UA.iphone + ' Instagram 390.0' }); await ig.goto(url); await ig.getByRole('button', { name: 'Ponla en tu teléfono' }).click(); await ig.getByText('Abrir en el navegador').waitFor(); await foto(ig, '12-instagram'); await x7.close()
+  const [x8, ya] = await nuevo(); await ya.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true })); await ya.goto(url); await ya.getByRole('button', { name: 'Entrar' }).waitFor(); assert.equal(await ya.getByText('Ponla en tu teléfono').count(), 0); await x8.close()
   // Séptimo día sin correo: se ofrece una vez, y el octavo ya no
   const [x4, d7] = await nuevo(); await d7.addInitScript(() => localStorage.getItem('dias-con-dios') || localStorage.setItem('dias-con-dios', JSON.stringify({ version: 1, bienvenida: true, completados: Object.fromEntries([1, 2, 3, 4, 5, 6].map(n => [n, '2026-06-0' + n])) })))
   await d7.clock.install({ time: new Date('2027-01-05T08:00:00-05:00') })
@@ -62,7 +71,7 @@ const srv = http.createServer((q, r) => { const f = path.join(raiz, q.url.split(
   // Capturas y desbordes con 150 días vividos
   const est = { version: 1, bienvenida: true, nombre: 'Ana', recordatorio: { activo: false, hora: '06:30' }, letraGrande: false, completados: {}, paso: null, respuestas: {}, diario: [], oraciones: [], favoritos: [{ dia: 3, tipo: 'reflexion', fecha: '2026-06-01' }], mesa: [{ fecha: '2026-06-01', valores: { espiritualidad: 2, mentalidad: 2, belleza: 1, abundancia: 3 } }, { fecha: '2026-11-01', valores: { espiritualidad: 4, mentalidad: 3, belleza: 3, abundancia: 4 } }] }
   for (let i = 0; i < 150; i++) est.completados[i + 1] = new Date(Date.UTC(2026, 6, 1 + i, 12)).toISOString().slice(0, 10)
-  const rutas = ['inicio', 'lectura', 'recorrido', 'dimensiones', 'pilar-belleza', 'dia-151', 'dia-365', 'encuentro-151', 'diario', 'oraciones', 'espacio', 'favoritos', 'progreso', 'ajustes', 'creditos', 'creadora']
+  const rutas = ['inicio', 'lectura', 'recorrido', 'dimensiones', 'pilar-belleza', 'dia-151', 'dia-365', 'encuentro-151', 'diario', 'oraciones', 'espacio', 'favoritos', 'progreso', 'ajustes', 'creditos', 'creadora', 'instalar']
   await Promise.all([['tel', 390, 844, false], ['chico', 320, 640, true], ['tableta', 1024, 768, false], ['tableta-v', 820, 1180, false]].map(async ([n, width, height, letraGrande]) => {
     const [y, s] = await nuevo({ viewport: { width, height } }); await s.addInitScript(e => localStorage.setItem('dias-con-dios', e), JSON.stringify({ ...est, letraGrande }))
     for (const a of rutas) {
@@ -76,5 +85,5 @@ const srv = http.createServer((q, r) => { const f = path.join(raiz, q.url.split(
   const [z, t] = await nuevo(); await t.addInitScript(e => localStorage.setItem('dias-con-dios', e), JSON.stringify(est)); await t.goto(url + '#recorrido')
   await t.locator('.ciclo').first().waitFor(); const ciclo = t.locator('.ciclo', { hasText: 'Volver al centro' }); assert.equal(await t.locator('.ciclo').count(), 14); assert.deepEqual((await ciclo.locator('.punto').allInnerTexts()).slice(0, 2).concat(await ciclo.locator('.punto').count()), ['1', '2', 28]); await z.close()
   assert.deepEqual(errores, [])
-  await b.close(); srv.close(); console.log('Todo bien: bienvenida, encuentro, medianoche, diario, oraciones, copia, inscripción y 64 pantallas sin desbordes ni errores.')
+  await b.close(); srv.close(); console.log('Todo bien: bienvenida, encuentro, medianoche, diario, oraciones, copia, inscripción, instalación y 68 pantallas sin desbordes ni errores.')
 })().catch(e => { console.error(e); process.exit(1) })

@@ -5,6 +5,7 @@ import { fechaLegible } from '../lib/fechas'
 import { PILARES, type Pilar } from '../lib/tipos'
 import { exportar, importar } from '../lib/copia'
 import { calendario, enlaceGoogle, programar } from '../lib/recordatorios'
+import { sePuedeInstalar } from '../lib/instalar'
 import { hayInscripcion } from '../lib/inscripcion'
 import { esNativa } from '../lib/almacen'
 import { Icono, IconoPilar } from '../componentes/Dibujos'
@@ -31,6 +32,7 @@ export function Espacio() {
     ['oraciones', 'Mis oraciones', e.oraciones.length ? `${e.oraciones.length} ${e.oraciones.length === 1 ? 'escrita' : 'escritas'}` : 'Peticiones y agradecimientos'],
     ['lectura', 'Mi lectura bíblica', 'El pasaje de hoy y los demás, por libro'],
     ['creadora', 'Conoce a Sandra Isabel', 'Quién te acompaña este año'],
+    ...(sePuedeInstalar() ? [['instalar', 'Ponla en tu teléfono', 'Con su icono, como tus otras aplicaciones'] as [string, string, string]] : []),
     ['ajustes', 'Ajustes', 'Recordatorio, letra y copia de seguridad'],
     ['creditos', 'Sobre esta app', 'La Biblia que usamos, las fotos y los créditos'],
   ]

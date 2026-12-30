@@ -1,6 +1,6 @@
 import { esDia } from './estado'
 
-const FIJAS = ['inicio', 'lectura', 'recorrido', 'dimensiones', 'diario', 'oraciones', 'espacio', 'favoritos', 'progreso', 'ajustes', 'creditos', 'creadora'] as const
+const FIJAS = ['inicio', 'lectura', 'recorrido', 'dimensiones', 'diario', 'oraciones', 'espacio', 'favoritos', 'progreso', 'ajustes', 'creditos', 'creadora', 'instalar'] as const
 export type Fija = (typeof FIJAS)[number]
 export type Ruta = { pagina: Fija } | { pagina: 'dia' | 'encuentro'; dia: number } | { pagina: 'pilar'; pilar: string }
 
