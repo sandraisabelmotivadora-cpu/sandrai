@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "sitio": "tsc --noEmit && vite build --mode sitio",
     "enlace": "tsc --noEmit && vite build --mode enlace",
     "movil": "tsc --noEmit && vite build --mode movil && cap sync",
     "recorrido": "npm run enlace && node pruebas/recorrido.cjs"
