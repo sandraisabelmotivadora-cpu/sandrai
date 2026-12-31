@@ -52,6 +52,11 @@ const srv = http.createServer((q, r) => { const f = path.join(raiz, q.url.split(
   const [x3, r] = await nuevo(); await r.addInitScript(() => localStorage.setItem('dias-con-dios', '{roto')); await r.goto(url); await r.getByRole('button', { name: 'Entrar' }).waitFor(); await x3.close()
   // El enlace que ya se compartió con #instalar abre la bienvenida normal
   const [x5, vi] = await nuevo(); await vi.goto(url + '#instalar'); await vi.getByRole('button', { name: 'Entrar' }).waitFor(); assert.equal(await vi.getByText('Ponla en tu teléfono').count(), 0); await x5.close()
+  // Ya venía caminando en otro navegador
+  const [x7, ya] = await nuevo(); await ya.goto(url); await ya.getByRole('button', { name: 'Ya venía caminando' }).click(); await foto(ya, '11-ya-venia', true)
+  await ya.getByLabel('El día que te toca hoy').fill('400'); await ya.getByRole('button', { name: 'Seguir' }).click(); await ya.getByText('del 1 al 365').waitFor()
+  await ya.getByLabel('El día que te toca hoy').fill('9'); await ya.getByRole('button', { name: 'Seguir' }).click(); await ya.getByLabel('Tu nombre').fill('Clara'); await ya.getByRole('button', { name: 'Seguir' }).click()
+  await ya.getByRole('button', { name: 'Seguir con el día 9' }).click(); await ya.getByRole('button', { name: 'Comenzar mi encuentro' }).waitFor(); assert.match(await ya.locator('.orden').innerText(), /Día 9/); await ya.reload(); await ya.getByText('Día 9 de 365').waitFor(); await x7.close()
   // Un día a medias avisa en Inicio; sin empezar, no
   for (const [paso, hay] of [[null, 0], [{ dia: 1, paso: 4 }, 1]]) {
     const [x8, me] = await nuevo(); await me.addInitScript(e => localStorage.setItem('dias-con-dios', e), JSON.stringify({ version: 1, bienvenida: true, completados: {}, paso })); await me.goto(url)

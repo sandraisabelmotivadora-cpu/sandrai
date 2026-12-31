@@ -98,6 +98,14 @@ describe('recorrido', () => {
     const fin = { ...base, completados: Object.fromEntries(Array.from({ length: 364 }, (_, i) => [i + 1, '2026-01-01'])), paso: { dia: 365, paso: 3 } }
     expect(E.puedeSeguir(fin, '2027-01-02')).toBe(false)
   })
+  it('quien ya venía caminando sigue en su día', () => {
+    const e = E.empezarEn(base, 12, '2027-01-20')
+    expect([E.cuantos(e), E.diaActual(e), E.situacion(e, 12, '2027-01-20')]).toEqual([11, 12, 'disponible'])
+    expect(E.empezarEn(base, 1, '2027-01-20').completados).toEqual({})
+    expect(E.empezarEn(e, 2, '2027-01-20')).toBe(e)
+    for (const n of [0, 366, 1.5, NaN]) expect(E.empezarEn(base, n, '2027-01-20')).toBe(base)
+    expect(E.situacion(E.empezarEn(base, 365, '2027-01-20'), 365, '2027-01-20')).toBe('disponible')
+  })
   it('completar dos veces conserva la primera fecha', () => {
     const e = vivir([[1, '2027-01-01']])
     expect(E.completar(e, 1, '2027-02-01').completados[1]).toBe('2027-01-01')

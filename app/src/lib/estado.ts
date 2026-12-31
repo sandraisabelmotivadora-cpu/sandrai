@@ -85,6 +85,13 @@ export function completar(e: Estado, n: number, hoy: string): Estado {
   return { ...e, completados: { ...e.completados, [n]: hoy }, paso: null }
 }
 
+/** Quien ya venía caminando en otro navegador o teléfono: los días anteriores quedan vividos con la fecha de ayer. */
+export function empezarEn(e: Estado, n: number, hoy: string): Estado {
+  if (!esDia(n) || cuantos(e)) return e
+  const ayer = sumarDias(hoy, -1)
+  return { ...e, completados: Object.fromEntries(Array.from({ length: n - 1 }, (_, i) => [i + 1, ayer])) }
+}
+
 export function guardarPaso(e: Estado, dia: number, paso: number, hoy: string): Estado {
   if (completado(e, dia)) return e
   const fecha = e.paso?.dia === dia ? e.paso.fecha : hoy
