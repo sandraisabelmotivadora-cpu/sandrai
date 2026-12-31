@@ -38,7 +38,7 @@ export function sanear(x: unknown): Estado | null {
     if (esTexto(x.recordatorio.hora) && /^([01]\d|2[0-3]):[0-5]\d$/.test(x.recordatorio.hora)) e.recordatorio.hora = x.recordatorio.hora
   }
   if (esObj(x.completados)) for (const [k, v] of Object.entries(x.completados)) if (esDia(Number(k)) && esFecha(v)) e.completados[Number(k)] = v
-  if (esObj(x.paso) && esDia(Number(x.paso.dia)) && Number.isInteger(x.paso.paso) && Number(x.paso.paso) >= 0) e.paso = { dia: Number(x.paso.dia), paso: Number(x.paso.paso) }
+  if (esObj(x.paso) && esDia(Number(x.paso.dia)) && Number.isInteger(x.paso.paso) && Number(x.paso.paso) >= 0) e.paso = { dia: Number(x.paso.dia), paso: Number(x.paso.paso), ...(esFecha(x.paso.fecha) ? { fecha: x.paso.fecha } : {}) }
   if (esObj(x.respuestas)) for (const [k, v] of Object.entries(x.respuestas))
     if (esDia(Number(k)) && esObj(v) && esTexto(v.texto) && esFecha(v.fecha)) e.respuestas[Number(k)] = { texto: v.texto, fecha: v.fecha }
   const lista = (v: unknown) => (Array.isArray(v) ? v.filter(esObj) : [])
@@ -85,9 +85,20 @@ export function completar(e: Estado, n: number, hoy: string): Estado {
   return { ...e, completados: { ...e.completados, [n]: hoy }, paso: null }
 }
 
-export function guardarPaso(e: Estado, dia: number, paso: number): Estado {
+export function guardarPaso(e: Estado, dia: number, paso: number, hoy: string): Estado {
   if (completado(e, dia)) return e
-  return { ...e, paso: { dia, paso } }
+  const fecha = e.paso?.dia === dia ? e.paso.fecha : hoy
+  return { ...e, paso: { dia, paso, ...(fecha && { fecha }) } }
+}
+
+/** Un día que quedó a medias en una fecha anterior: se puede terminar o seguir con el siguiente. */
+export const puedeSeguir = (e: Estado, hoy: string) =>
+  !!e.paso && e.paso.paso > 0 && e.paso.dia < TOTAL && (!e.paso.fecha || e.paso.fecha < hoy) && situacion(e, e.paso.dia, hoy) === 'disponible'
+
+/** Da por vivido el día a medias, con la fecha en que empezó, y deja disponible el siguiente hoy mismo. */
+export function seguirAlSiguiente(e: Estado, hoy: string): Estado {
+  if (!e.paso || !puedeSeguir(e, hoy)) return e
+  return { ...e, completados: { ...e.completados, [e.paso.dia]: e.paso.fecha ?? sumarDias(hoy, -1) }, paso: null }
 }
 
 /** El correo se ofrece una vez más, desde el día 7 vivido. Después no se insiste. */

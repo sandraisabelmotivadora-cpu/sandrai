@@ -29,7 +29,7 @@ export function Encuentro({ n }: { n: number }) {
 
   function mover(a: number) {
     setPaso(a)
-    if (s === 'disponible') cambiar(x => guardarPaso(x, n, a))
+    if (s === 'disponible') cambiar(x => guardarPaso(x, n, a, hoy))
   }
   function terminar() {
     const hecho = completar(e, n, hoy)

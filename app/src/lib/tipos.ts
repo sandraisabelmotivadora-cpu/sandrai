@@ -46,7 +46,8 @@ export interface Estado {
   /** número de día → fecha local (AAAA-MM-DD) en que se completó */
   completados: Record<string, string>
   /** momento en que quedó un encuentro sin terminar */
-  paso: { dia: number; paso: number } | null
+  /** Encuentro empezado sin completar. La fecha es la del comienzo; falta en los datos de las primeras versiones. */
+  paso: { dia: number; paso: number; fecha?: string } | null
   respuestas: Record<string, { texto: string; fecha: string }>
   diario: Entrada[]
   oraciones: OracionPropia[]

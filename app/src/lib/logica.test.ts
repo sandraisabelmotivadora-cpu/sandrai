@@ -85,6 +85,19 @@ describe('recorrido', () => {
     expect(E.situacion(base, 40, '2027-01-01')).toBe('futuro')
     expect(E.completar(base, 40, '2027-01-01')).toBe(base)
   })
+  it('un día a medias de ayer deja seguir con el siguiente; uno de hoy, no', () => {
+    const e = E.responder(E.guardarPaso(E.guardarPaso(base, 1, 4, '2027-01-01'), 1, 5, '2027-01-02'), 1, 'Aquí', '2027-01-01')
+    expect(E.seguirAlSiguiente(e, '2027-01-01')).toBe(e)
+    const f = E.seguirAlSiguiente(e, '2027-01-02')
+    expect(f.completados).toEqual({ 1: '2027-01-01' })
+    expect(f.respuestas[1].texto).toBe('Aquí')
+    expect(E.situacion(f, 2, '2027-01-02')).toBe('disponible')
+    expect(E.seguirAlSiguiente(f, '2027-01-02')).toBe(f)
+    expect(E.sanear(JSON.parse(JSON.stringify(e)))?.paso).toEqual(e.paso)
+    expect(E.seguirAlSiguiente({ ...base, paso: { dia: 1, paso: 4 } }, '2027-01-02').completados).toEqual({ 1: '2027-01-01' })
+    const fin = { ...base, completados: Object.fromEntries(Array.from({ length: 364 }, (_, i) => [i + 1, '2026-01-01'])), paso: { dia: 365, paso: 3 } }
+    expect(E.puedeSeguir(fin, '2027-01-02')).toBe(false)
+  })
   it('completar dos veces conserva la primera fecha', () => {
     const e = vivir([[1, '2027-01-01']])
     expect(E.completar(e, 1, '2027-02-01').completados[1]).toBe('2027-01-01')
@@ -98,11 +111,11 @@ describe('recorrido', () => {
     expect(E.mejorRacha(e)).toBe(365)
   })
   it('retoma el paso guardado y lo limpia al completar', () => {
-    const e = E.guardarPaso(base, 1, 4)
-    expect(e.paso).toEqual({ dia: 1, paso: 4 })
+    const e = E.guardarPaso(base, 1, 4, '2027-01-01')
+    expect(e.paso).toEqual({ dia: 1, paso: 4, fecha: '2027-01-01' })
     const f = E.completar(e, 1, '2027-01-01')
     expect(f.paso).toBeNull()
-    expect(E.guardarPaso(f, 1, 2)).toBe(f)
+    expect(E.guardarPaso(f, 1, 2, '2027-01-02')).toBe(f)
   })
 })
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ir, useApp } from '../contexto'
-import { cuantos, diaActual, diaDeHoy, racha, situacion, TOTAL } from '../lib/estado'
+import { cuantos, diaActual, diaDeHoy, puedeSeguir, racha, seguirAlSiguiente, situacion, TOTAL } from '../lib/estado'
 import { saludo } from '../lib/fechas'
 import { Ventana } from '../componentes/Ventana'
 import { Icono } from '../componentes/Dibujos'
@@ -20,7 +20,7 @@ export function Tramos() {
 }
 
 export function Inicio() {
-  const { e, hoy, dia } = useApp()
+  const { e, hoy, dia, cambiar } = useApp()
   const [abriendo, setAbriendo] = useState(false)
   const total = cuantos(e)
   const vividoHoy = diaDeHoy(e, hoy)
@@ -49,7 +49,9 @@ export function Inicio() {
         {pendiente ? (
           <>
             <blockquote>{d.versiculo}<cite>{d.cita}</cite></blockquote>
+            {retoma && <p className="a-medias">Tu día {d.n} quedó a medias. {puedeSeguir(e, hoy) ? `Puedes terminarlo o seguir con el día ${d.n + 1}. Lo que escribiste queda guardado.` : `Llega hasta el final y toca «Completar mi día»${d.n < TOTAL ? `. Mañana se abre el día ${d.n + 1}` : ''}.`}</p>}
             <button className="principal" onClick={comenzar} disabled={abriendo}>{retoma ? 'Continuar mi encuentro' : 'Comenzar mi encuentro'}</button>
+            {retoma && puedeSeguir(e, hoy) && <button className="secundario" onClick={() => cambiar(x => seguirAlSiguiente(x, hoy))} disabled={abriendo}>Seguir con el día {d.n + 1}</button>}
           </>
         ) : (
           <>
