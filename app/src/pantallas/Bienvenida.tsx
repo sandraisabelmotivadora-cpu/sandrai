@@ -42,7 +42,7 @@ export function Bienvenida() {
         <p>Qué bueno que llegaste. Aquí hay una ventana, una lectura y un rato para ti, cada día, durante un año.</p>
         <ul className="leyenda">{PILARES.map(p => <li key={p.id}><IconoPilar pilar={p.id} />{p.nombre}</li>)}</ul>
         <button className="principal" onClick={() => setPaso(1)}>Entrar</button>
-        <button className="texto" onClick={() => setConocer(true)}>Conoce a Sandra Isabel</button>
+        <button className="secundario conoce" onClick={() => setConocer(true)}><img src={`${import.meta.env.BASE_URL}fotos/sandra-isabel.jpg`} alt="" />Conoce a Sandra Isabel</button>
       </section>}
       {paso === 1 && <form onSubmit={ev => { ev.preventDefault(); setPaso(hayInscripcion ? 2 : 3) }}>
         <h1 ref={titulo} tabIndex={-1}>¿Cómo te llamas?</h1>
