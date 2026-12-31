@@ -14,7 +14,7 @@ const srv = http.createServer((q, r) => { const f = path.join(raiz, q.url.split(
   await p.goto(url)
   // Bienvenida
   await foto(p, '01-bienvenida'); await p.clock.runFor(1500)
-  await p.getByRole('button', { name: 'Conoce a Sandra Isabel' }).click(); await p.getByText('Soy colombiana').waitFor(); await foto(p, '01-conocer', true); await p.getByRole('button', { name: 'Volver' }).click(); await p.getByRole('button', { name: 'Entrar' }).click(); await p.getByLabel('Tu nombre').fill('Ana'); await p.getByRole('button', { name: 'Seguir' }).click()
+  await p.getByRole('button', { name: 'Conoce a Sandra Isabel' }).click(); await p.getByText('Creo en las segundas oportunidades').waitFor(); await foto(p, '01-conocer', true); await p.getByRole('button', { name: 'Volver' }).click(); await p.getByRole('button', { name: 'Entrar' }).click(); await p.getByLabel('Tu nombre').fill('Ana'); await p.getByRole('button', { name: 'Seguir' }).click()
   await foto(p, '02-correo')
   await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByText('Revisa tu correo').waitFor(); await p.getByLabel('Tu correo').fill('ana@correo.co'); await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByText('Marca la casilla').waitFor()
   await p.getByRole('checkbox').check(); p.sinRed = true; await p.getByRole('button', { name: 'Inscribirme' }).click(); await p.getByText('No pude recibir tu correo').waitFor(); p.sinRed = false; errores.length = 0
